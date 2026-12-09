@@ -6,7 +6,16 @@ if ! command -v brew >/dev/null 2>&1; then
   echo "Homebrew is required: https://brew.sh"
   exit 1
 fi
-brew install python ffmpeg tcl-tk
+if ! command -v python3 >/dev/null 2>&1; then
+  brew install python
+fi
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  brew install ffmpeg
+fi
+if ! command -v ffprobe >/dev/null 2>&1; then
+  echo "ffprobe is unavailable. Install or link it using the same source as your FFmpeg installation, then rerun."
+  exit 1
+fi
 PYTHON="$(command -v python3)"
 if ! "$PYTHON" -c 'import tkinter' >/dev/null 2>&1; then
   echo "Tkinter is unavailable in $PYTHON. Install the matching Homebrew python-tk package, then rerun."

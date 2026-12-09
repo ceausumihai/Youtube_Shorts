@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -80,6 +81,37 @@ class MediaToolkitTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "not approximately 16:9"):
             app.probe_video(video, shutil.which("ffprobe"))
+
+
+class SetupTests(unittest.TestCase):
+    def test_existing_ffmpeg_is_not_reinstalled(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copyfile(Path(app.__file__).parent / "setup_mac.sh", root / "setup_mac.sh")
+            commands = root / "bin"
+            commands.mkdir()
+            scripts = {
+                "brew": "#!/bin/sh\nexit 42\n",
+                "ffmpeg": "#!/bin/sh\necho 'ffmpeg test'\n",
+                "ffprobe": "#!/bin/sh\nexit 0\n",
+                "python3": (
+                    "#!/bin/sh\n"
+                    "if [ \"$1\" = -m ]; then\n"
+                    "  mkdir -p .venv/bin\n"
+                    "  printf '#!/bin/sh\\nexit 0\\n' > .venv/bin/python\n"
+                    "  chmod +x .venv/bin/python\n"
+                    "fi\n"
+                ),
+            }
+            for name, content in scripts.items():
+                executable = commands / name
+                executable.write_text(content, encoding="utf-8")
+                executable.chmod(0o755)
+            env = dict(os.environ, PATH=f"{commands}:/usr/bin:/bin")
+            result = subprocess.run(["bash", str(root / "setup_mac.sh")], env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("ffmpeg test", result.stdout)
+            self.assertTrue((root / ".venv/bin/python").exists())
 
 
 if __name__ == "__main__":

@@ -29,7 +29,10 @@ bash setup_mac.sh
 .venv/bin/python media_toolkit.py
 ```
 
-FFmpeg and ffprobe must remain installed for the app to run. Whisper downloads
+Setup reuses Python and FFmpeg already on your PATH; it installs missing tools
+with Homebrew. If Python lacks Tkinter or FFmpeg lacks ffprobe, install or link
+the matching components and rerun setup. FFmpeg and ffprobe must remain installed
+for the app to run. Whisper downloads
 its selected model on first use and can require substantial disk space and time.
 The GUI reuses the pipeline in `../extract_transcript_app/auto_shorts.py`.
 
