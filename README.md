@@ -5,6 +5,9 @@ for reframing clips, extracting transcripts, and preparing audio for YouCut.
 
 ## Scripts
 
+- [`scripts/media_toolkit_app/`](scripts/media_toolkit_app/README.md) —
+  combined macOS app for 9:16 reframing, transcript extraction, and YouCut WAV
+  conversion. The individual apps below remain available.
 - [`scripts/create_youtube_shorts/`](scripts/create_youtube_shorts/README.md) —
   `auto_shorts.py` takes a video (from YouTube or a local file), transcribes it
   with Whisper, picks the best moments (automatically with Claude or manually
