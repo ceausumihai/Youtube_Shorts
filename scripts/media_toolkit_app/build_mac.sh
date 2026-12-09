@@ -10,5 +10,8 @@ cd "$PROJECT_DIR"
   --paths "$PROJECT_DIR/../extract_transcript_app" \
   --collect-all tkinterdnd2 \
   --collect-all whisper \
+  --collect-all yt_dlp \
+  --collect-all yt_dlp_ejs \
+  --collect-all truststore \
   media_toolkit.py
 printf '\nBuilt: %s\n' "$PROJECT_DIR/dist/YouTube Shorts Toolkit.app"
